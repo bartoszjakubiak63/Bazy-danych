@@ -1,0 +1,58 @@
+#zad1.1
+create table infs_jakubiakb.CLIENT_ADDRESS as select * from company_2025.CLIENT_ADDRESS;
+
+select c.FULL_NAME, ca.STREET, char_length(ca.STREET) as dlugosc_nazwy_ulicy, left(ca.STREET,5) as pierwsze_5_LITER
+from CLIENT c
+inner join CLIENT_ADDRESS ca on c.CLIENT_ID = ca.CLIENT_ID;
+
+#zad1.2
+select c.SHORT_NAME, ca.ADDRESS_TYPE
+from CLIENT c
+left join CLIENT_ADDRESS ca on c.CLIENT_ID = ca.CLIENT_ID;
+
+#zad1.3
+create table infs_jakubiakb.CATEGORY as select * from company_2025.CATEGORY;
+
+select p.PRODUCT_NAME, c.CATEGORY_NAME, left(p.PRODUCT_NAME,3) as pierwsze_3_znaki
+from PRODUCT p
+inner join CATEGORY c on p.CATEGORY_ID = c.CATEGORY_ID;
+
+#zad1.4
+select p.PRODUCT_ID, p.PRODUCT_NAME, p.`DESCRIPTION`
+from PRODUCT p
+right join ORDER_POSITION op on p.PRODUCT_ID = op.PRODUCT_ID
+order by p.PRODUCT_ID;
+
+#zad2.1
+select c.FULL_NAME, o.ORDER_NUMBER, o.ORDER_DATE, datediff(CURDATE(), o.ORDER_DATE) as ile_dni_minelo
+from CLIENT c
+left join `ORDER` o on c.CLIENT_ID = o.CLIENT_ID;
+
+#zad2.2
+create table infs_jakubiakb.ORDER_STATUS as select * from company_2025.ORDER_STATUS;
+
+select o.ORDER_NUMBER, date_add(o.ORDER_DATE, interval 14 day) as termin_platnosci, os.STATUS_NAME
+from `ORDER` o
+inner join ORDER_STATUS os on o.ORDER_STATUS = os.STATUS_ID
+where os.STATUS_NAME not in ('Zwrocene', 'Zamkniente');
+
+#zad2.3
+select concat(e.FIRST_NAME," ",e.LAST_NAME) as imie_nazwisko, e.DATE_OF_EMPLOYMENT, dayname(e.DATE_OF_EMPLOYMENT) as dzien_tygodnia, d.DEPARTMENT_NAME
+from EMPLOYEE e
+left join DEPARTMENT d on e.DEPARTMENT_ID = d.DEPARTMENT_ID;
+
+#zad2.4
+select c.CLIENT_ID, datediff(max(o.ORDER_DATE),min(o.ORDER_DATE)) as roznica_dat_zamowienia
+from CLIENT c
+left join `ORDER` o on c.CLIENT_ID = o.CLIENT_ID
+group by c.CLIENT_ID;
+
+#zad3.1
+select c.SHORT_NAME, group_concat(ca.STREET separator ', ') as lista_adresow
+from CLIENT c
+left join CLIENT_ADDRESS ca on c.CLIENT_ID = ca.CLIENT_ID
+group by c.CLIENT_ID;
+
+select * from `ORDER`;
+select * from CLIENT;
+select * from CLIENT_ADDRESS;
