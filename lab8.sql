@@ -46,10 +46,10 @@ from EMPLOYEE e
 left join DEPARTMENT d on e.DEPARTMENT_ID = d.DEPARTMENT_ID;
 
 #zad2.4
-select c.CLIENT_ID, datediff(max(o.ORDER_DATE),min(o.ORDER_DATE)) as roznica_dat_zamowienia
+select c.FULL_NAME, datediff(max(o.ORDER_DATE),min(o.ORDER_DATE)) as roznica_dat_zamowienia
 from CLIENT c
 left join `ORDER` o on c.CLIENT_ID = o.CLIENT_ID
-group by c.CLIENT_ID;
+group by c.FULL_NAME;
 
 #zad3.1
 select c.SHORT_NAME, group_concat(ca.STREET separator ', ') as lista_adresow
