@@ -79,4 +79,3 @@ order by nazwy_klienta;
 select concat(FIRST_NAME, ' ', LAST_NAME) as imie ,concat(LOWER(left(FIRST_NAME,3)),UPPER(right(LAST_NAME,4)),char_length(concat(FIRST_NAME,LAST_NAME))) as kod_pracownika
 from EMPLOYEE
 order by imie;
-select * from CLIENT_ADDRESS;
