@@ -18,10 +18,10 @@ from PRODUCT p
 inner join CATEGORY c on p.CATEGORY_ID = c.CATEGORY_ID;
 
 #zad1.4
-select p.PRODUCT_ID, p.PRODUCT_NAME, p.`DESCRIPTION`
+select distinct p.PRODUCT_ID, p.PRODUCT_NAME, p.`DESCRIPTION`
 from PRODUCT p
 right join ORDER_POSITION op on p.PRODUCT_ID = op.PRODUCT_ID
-order by p.PRODUCT_ID;
+order by p.PRODUCT_NAME;
 
 #zad2.1
 select c.FULL_NAME, o.ORDER_NUMBER, o.ORDER_DATE, datediff(CURDATE(), o.ORDER_DATE) as ile_dni_minelo
