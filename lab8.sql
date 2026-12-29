@@ -24,9 +24,9 @@ right join ORDER_POSITION op on p.PRODUCT_ID = op.PRODUCT_ID
 order by p.PRODUCT_NAME;
 
 #zad2.1
-select c.FULL_NAME, group_concat(distinct o.ORDER_NUMBER order by o.ORDER_NUMBER separator ', ') as numer_zamówienia, 
-group_concat(distinct o.ORDER_DATE order by o.ORDER_DATE separator ', ') as data_zamówienia, 
-group_concat(distinct datediff(CURDATE(), o.ORDER_DATE) order by datediff(CURDATE(), o.ORDER_DATE) separator ', ') as ile_dni_minelo
+select c.FULL_NAME, group_concat(o.ORDER_NUMBER order by o.ORDER_NUMBER separator ', ') as numer_zamówienia, 
+group_concat(o.ORDER_DATE order by o.ORDER_DATE separator ', ') as data_zamówienia, 
+group_concat(datediff(CURDATE(), o.ORDER_DATE) order by datediff(CURDATE(), o.ORDER_DATE) separator ', ') as ile_dni_minelo
 from CLIENT c
 left join `ORDER` o on c.CLIENT_ID = o.CLIENT_ID
 group by c.FULL_NAME
