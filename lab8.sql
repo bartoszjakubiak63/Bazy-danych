@@ -53,6 +53,26 @@ from CLIENT c
 left join CLIENT_ADDRESS ca on c.CLIENT_ID = ca.CLIENT_ID
 group by c.CLIENT_ID;
 
-select * from `ORDER`;
-select * from CLIENT;
+#zad3.2
+select CITY, group_concat(distinct left(POSTAL_CODE,2) separator ', ') as skrócony_kod_pocztowy
+from CLIENT_ADDRESS
+group by CITY;
+
+#zad3.3
+select concat_ws(' ', e.FIRST_NAME, e.LAST_NAME, d.DEPARTMENT_NAME, datediff(curtime(), e.DATE_OF_EMPLOYMENT)) as dane_pracownika
+from EMPLOYEE e
+right join DEPARTMENT d on e.DEPARTMENT_ID=d.DEPARTMENT_ID
+order by e.LAST_NAME;
+
+#zad3.4
+select concat(c.FULL_NAME, ', ', c.SHORT_NAME) as nazwy_klienta, group_concat(distinct right(o.ORDER_NUMBER,3) order by right(o.ORDER_NUMBER,3) asc separator ', ') as numery_zamówień
+from CLIENT c
+right join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID
+group by nazwy_klienta
+order by nazwy_klienta;
+
+#zad3.5
+select concat(FIRST_NAME, ' ', LAST_NAME) as imie ,concat(LOWER(left(FIRST_NAME,3)),UPPER(right(LAST_NAME,4)),char_length(concat(FIRST_NAME,LAST_NAME))) as kod_pracownika
+from EMPLOYEE
+order by imie;
 select * from CLIENT_ADDRESS;
