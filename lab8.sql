@@ -55,7 +55,7 @@ group by c.FULL_NAME;
 select c.SHORT_NAME, group_concat(ca.STREET separator ', ') as lista_adresow
 from CLIENT c
 left join CLIENT_ADDRESS ca on c.CLIENT_ID = ca.CLIENT_ID
-group by c.CLIENT_ID;
+group by c.SHORT_NAME;
 
 #zad3.2
 select CITY, group_concat(distinct left(POSTAL_CODE,2) separator ', ') as skrócony_kod_pocztowy
